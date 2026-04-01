@@ -1049,16 +1049,341 @@ input:checked + .toggle-track::before { transform: translateX(20px); background:
 /* ─── EMPTY STATE ─────────────────────────────────────────────────── */
 .empty-state {
   text-align: center;
-  padding: 4rem 2rem;
+  padding: 5rem 2rem;
   color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
 }
-.empty-state i { font-size: 3rem; margin-bottom: 1rem; opacity: 0.4; display: block; }
 .empty-state.hidden { display: none; }
+
+.empty-state-icon {
+  width: 80px; height: 80px;
+  border-radius: 24px;
+  background: var(--cyan-dim);
+  border: 1px solid var(--glass-border);
+  display: grid; place-items: center;
+  font-size: 2rem;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+  animation: floatIcon 3s ease-in-out infinite;
+}
+
+@keyframes floatIcon {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+.empty-state-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.empty-state-desc {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 320px;
+  line-height: 1.6;
+}
+
+.empty-state-cta {
+  margin-top: 0.5rem;
+  padding: 10px 24px;
+  font-size: 0.9rem;
+}
+
+/* ─── SORT TOOLBAR ────────────────────────────────────────────────── */
+.sort-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.sort-pills {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.sort-pill {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  background: var(--bg3);
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+.sort-pill:hover { color: var(--text); border-color: var(--cyan); }
+.sort-pill.active { background: var(--cyan-dim); color: var(--cyan); border-color: var(--cyan); }
+
+/* ─── NAV BADGES ──────────────────────────────────────────────────── */
+.nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--cyan-dim);
+  color: var(--cyan);
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  display: grid; place-items: center;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+.nav-badge:empty { display: none; }
+.nav-badge-amber { background: var(--amber-dim); color: var(--amber); }
+
+.sidebar.collapsed .nav-badge { display: none; }
+
+/* ─── UNDO SNACKBAR ───────────────────────────────────────────────── */
+.undo-snackbar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--bg2);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  backdrop-filter: blur(20px);
+  padding: 0.8rem 1rem 0.8rem 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--text);
+  z-index: 400;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+.undo-snackbar.visible { transform: translateX(-50%) translateY(0); }
+
+.undo-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--cyan), var(--violet));
+  color: #000;
+  font-weight: 700;
+  font-size: 0.82rem;
+  transition: transform var(--transition);
+}
+.undo-btn:hover { transform: scale(1.05); }
+
+/* ─── FORM VALIDATION ─────────────────────────────────────────────── */
+.form-group.has-error input,
+.form-group.has-error textarea {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px var(--red-dim);
+  animation: shake 0.4s ease;
+}
+
+.form-error-msg {
+  font-size: 0.75rem;
+  color: var(--red);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-6px); }
+  40%       { transform: translateX(6px); }
+  60%       { transform: translateX(-4px); }
+  80%       { transform: translateX(4px); }
+}
+
+/* ─── COLOR TAG PICKER ────────────────────────────────────────────── */
+.color-tag-picker {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  flex-shrink: 0;
+}
+.color-swatch:hover { transform: scale(1.15); }
+.color-swatch.active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 12px currentColor;
+  transform: scale(1.1);
+}
+.color-swatch.active::after {
+  content: '✓';
+  position: absolute;
+  inset: 0;
+  display: grid; place-items: center;
+  font-size: 0.75rem;
+  color: #000;
+  font-weight: 900;
+}
+
+/* ─── TASK CARD ENHANCEMENTS ──────────────────────────────────────── */
+/* Staggered entry animation for cards */
+.task-card {
+  animation: cardEnter 0.3s ease both;
+}
+
+@keyframes cardEnter {
+  from { opacity: 0; transform: translateY(16px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Animation delay for grid items — applied via JS via style attr */
+.task-card.drag-over {
+  border-color: var(--cyan);
+  box-shadow: 0 0 20px var(--cyan-dim), inset 0 0 20px var(--cyan-dim);
+  transform: scale(1.01);
+}
+
+/* Color tag stripe — now uses task.color not just priority */
+.task-card .color-stripe {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  border-radius: 3px 0 0 3px;
+}
+
+/* Task card progress indicator for estimated time */
+.task-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.task-time-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.task-card-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ─── STAT CARD SPARKLE ───────────────────────────────────────────── */
+/* Animated number counter effect */
+.stat-num {
+  font-family: var(--font-mono);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-num.bump {
+  transform: scale(1.15);
+  color: var(--cyan);
+}
+
+/* ─── PROGRESS PANEL ENHANCEMENTS ────────────────────────────────── */
+.progress-panel {
+  margin-bottom: 1.5rem;
+}
+
+.progress-segments {
+  display: flex;
+  gap: 3px;
+  margin-top: 0.75rem;
+}
+
+.progress-seg {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--bg3);
+  transition: background 0.4s ease;
+  overflow: hidden;
+}
+
+.progress-seg.filled { background: linear-gradient(90deg, var(--cyan), var(--violet)); }
+.progress-seg.filled-high { background: var(--red); }
+.progress-seg.filled-medium { background: var(--amber); }
+
+.progress-milestones {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-faint);
+  font-family: var(--font-mono);
+  margin-top: 0.4rem;
+}
+
+/* ─── CALENDAR ENHANCEMENTS ───────────────────────────────────────── */
+.cal-cell {
+  /* Increased min-height for better touch targets */
+  min-height: 52px;
+}
+
+/* Task count badge inside calendar cell */
+.cal-task-count {
+  position: absolute;
+  top: 3px; right: 4px;
+  font-size: 0.6rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg3);
+  border-radius: 4px;
+  padding: 1px 4px;
+  line-height: 1.4;
+}
+
+/* ─── WEEKLY PLANNER ENHANCEMENTS ────────────────────────────────── */
+.week-col-task-count {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  text-align: center;
+  margin-top: 2px;
+}
 
 /* ─── RESPONSIVE ──────────────────────────────────────────────────── */
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .week-grid { grid-template-columns: repeat(4, 1fr); }
+  .sort-toolbar { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 900px) {
@@ -1076,7 +1401,11 @@ input:checked + .toggle-track::before { transform: translateX(20px); background:
   .week-grid { grid-template-columns: repeat(2, 1fr); }
   .task-card-grid { grid-template-columns: 1fr; }
   .view { padding: 1rem; }
+  .sort-pills .sort-pill span { display: none; }
+  .undo-snackbar { left: 1rem; right: 1rem; transform: translateY(100px); white-space: normal; }
+  .undo-snackbar.visible { transform: translateY(0); }
 }
 
 /* ─── SVG GRADIENT DEF (inline trick via CSS) ───────────────────── */
 /* Handled in JS with inline SVG defs */
+

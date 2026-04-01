@@ -29,9 +29,11 @@
       </a>
       <a href="#" class="nav-item" data-view="tasks">
         <i class="fa-solid fa-list-check"></i><span>Tasks</span>
+        <span class="nav-badge" id="navBadgeTasks"></span>
       </a>
       <a href="#" class="nav-item" data-view="calendar">
         <i class="fa-solid fa-calendar-days"></i><span>Calendar</span>
+        <span class="nav-badge nav-badge-amber" id="navBadgeCalendar"></span>
       </a>
       <a href="#" class="nav-item" data-view="planner">
         <i class="fa-solid fa-table-columns"></i><span>Weekly Planner</span>
@@ -155,13 +157,33 @@
     <!-- ── VIEW: TASKS ── -->
     <section class="view" id="view-tasks">
       <div class="view-header">
-        <h1 class="view-title">All Tasks</h1>
-        <p class="view-subtitle">Drag to reorder</p>
+        <div>
+          <h1 class="view-title">All Tasks</h1>
+          <p class="view-subtitle" id="taskCountLabel">Drag cards to reorder</p>
+        </div>
+        <!-- Sort toolbar — new addition for better UX -->
+        <div class="sort-toolbar">
+          <span class="sort-label">Sort by</span>
+          <div class="sort-pills">
+            <button class="sort-pill active" data-sort="manual"><i class="fa-solid fa-grip-dots"></i> Manual</button>
+            <button class="sort-pill" data-sort="deadline"><i class="fa-solid fa-calendar"></i> Deadline</button>
+            <button class="sort-pill" data-sort="priority"><i class="fa-solid fa-fire"></i> Priority</button>
+            <button class="sort-pill" data-sort="subject"><i class="fa-solid fa-a"></i> Subject</button>
+            <button class="sort-pill" data-sort="created"><i class="fa-solid fa-clock-rotate-left"></i> Recent</button>
+          </div>
+        </div>
       </div>
       <div id="taskListContainer" class="task-card-grid sortable-list"></div>
+      <!-- Enhanced empty state with contextual messaging -->
       <div id="emptyState" class="empty-state hidden">
-        <i class="fa-solid fa-books"></i>
-        <p>No tasks yet. Add your first task!</p>
+        <div class="empty-state-icon">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+        <h3 class="empty-state-title" id="emptyStateTitle">No tasks yet</h3>
+        <p class="empty-state-desc" id="emptyStateDesc">Add your first study task to get started on your learning journey.</p>
+        <button class="btn-primary empty-state-cta" id="emptyStateCta">
+          <i class="fa-solid fa-plus"></i> Create First Task
+        </button>
       </div>
     </section>
 
@@ -274,12 +296,28 @@
           <label>Estimated Study Time (minutes)</label>
           <input type="number" id="taskEstTime" placeholder="e.g. 90" min="5" />
         </div>
+        <div class="form-group">
+          <label>Color Tag</label>
+          <div class="color-tag-picker" id="colorTagPicker">
+            <button class="color-swatch active" data-color="cyan" style="background:var(--cyan)" title="Cyan"></button>
+            <button class="color-swatch" data-color="violet" style="background:var(--violet)" title="Violet"></button>
+            <button class="color-swatch" data-color="amber" style="background:var(--amber)" title="Amber"></button>
+            <button class="color-swatch" data-color="green" style="background:var(--green)" title="Green"></button>
+            <button class="color-swatch" data-color="red" style="background:var(--red)" title="Red"></button>
+          </div>
+        </div>
       </div>
       <div class="modal-footer">
         <button class="btn-ghost" id="cancelModal">Cancel</button>
         <button class="btn-primary" id="saveTask">Save Task</button>
       </div>
     </div>
+  </div>
+
+  <!-- ═══════════════════════════ UNDO SNACKBAR ═══════════════════════════ -->
+  <div class="undo-snackbar" id="undoSnackbar">
+    <span id="undoMessage">Task deleted</span>
+    <button class="undo-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
   </div>
 
   <!-- ═══════════════════════════ NOTIFICATION TOAST ═══════════════════════════ -->
