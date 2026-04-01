@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyOS — Your Intelligent Study Planner</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════ SIDEBAR ═══════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon"><i class="fa-solid fa-brain"></i></span>
+        <span class="logo-text">Study<span class="accent">OS</span></span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" title="Toggle sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-view="tasks">
+        <i class="fa-solid fa-list-check"></i><span>Tasks</span>
+      </a>
+      <a href="#" class="nav-item" data-view="calendar">
+        <i class="fa-solid fa-calendar-days"></i><span>Calendar</span>
+      </a>
+      <a href="#" class="nav-item" data-view="planner">
+        <i class="fa-solid fa-table-columns"></i><span>Weekly Planner</span>
+      </a>
+      <a href="#" class="nav-item" data-view="pomodoro">
+        <i class="fa-solid fa-timer"></i><span>Pomodoro</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="theme-toggle-wrap">
+        <i class="fa-solid fa-moon"></i>
+        <label class="toggle-switch">
+          <input type="checkbox" id="themeToggle" />
+          <span class="toggle-track"></span>
+        </label>
+        <i class="fa-solid fa-sun"></i>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════ MAIN ═══════════════════════════ -->
+  <main class="main-content" id="mainContent">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn"><i class="fa-solid fa-bars"></i></button>
+        <div class="search-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="globalSearch" placeholder="Search tasks, subjects…" autocomplete="off" />
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="all">All</button>
+          <button class="pill" data-filter="high">🔥 High</button>
+          <button class="pill" data-filter="medium">⚡ Medium</button>
+          <button class="pill" data-filter="low">💧 Low</button>
+          <button class="pill" data-filter="completed">✅ Done</button>
+        </div>
+        <button class="btn-add-task" id="openAddModal">
+          <i class="fa-solid fa-plus"></i> New Task
+        </button>
+      </div>
+    </header>
+
+    <!-- ── VIEW: DASHBOARD ── -->
+    <section class="view active" id="view-dashboard">
+      <div class="view-header">
+        <h1 class="view-title">Dashboard</h1>
+        <p class="view-subtitle" id="dashDate"></p>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-grid">
+        <div class="stat-card" data-glow="cyan">
+          <div class="stat-icon"><i class="fa-solid fa-fire-flame-curved"></i></div>
+          <div class="stat-body">
+            <div class="stat-num" id="statTotal">0</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+        </div>
+        <div class="stat-card" data-glow="violet">
+          <div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="stat-body">
+            <div class="stat-num" id="statDone">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+        </div>
+        <div class="stat-card" data-glow="amber">
+          <div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <div class="stat-body">
+            <div class="stat-num" id="statOverdue">0</div>
+            <div class="stat-label">Overdue</div>
+          </div>
+        </div>
+        <div class="stat-card" data-glow="green">
+          <div class="stat-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <div class="stat-body">
+            <div class="stat-num" id="statPct">0%</div>
+            <div class="stat-label">Progress</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Overall Progress Bar -->
+      <div class="progress-panel glass-panel">
+        <div class="progress-panel-header">
+          <span>Overall Progress</span>
+          <span id="progressLabel">0 / 0 tasks</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Two-column: Today's Tasks + Motivational Quote -->
+      <div class="dashboard-cols">
+        <div class="glass-panel today-panel">
+          <h2 class="panel-title"><i class="fa-solid fa-bolt"></i> Today's Tasks</h2>
+          <div id="todayTasksList" class="task-mini-list"></div>
+        </div>
+        <div class="glass-panel quote-panel">
+          <h2 class="panel-title"><i class="fa-solid fa-quote-left"></i> Daily Spark</h2>
+          <blockquote id="quoteText" class="quote-text"></blockquote>
+          <cite id="quoteAuthor" class="quote-author"></cite>
+          <button class="btn-ghost btn-new-quote" id="newQuoteBtn">
+            <i class="fa-solid fa-rotate-right"></i> New Quote
+          </button>
+        </div>
+      </div>
+
+      <!-- Recent high-priority tasks -->
+      <div class="glass-panel">
+        <h2 class="panel-title"><i class="fa-solid fa-fire"></i> High Priority</h2>
+        <div id="highPriorityList" class="task-card-grid"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: TASKS ── -->
+    <section class="view" id="view-tasks">
+      <div class="view-header">
+        <h1 class="view-title">All Tasks</h1>
+        <p class="view-subtitle">Drag to reorder</p>
+      </div>
+      <div id="taskListContainer" class="task-card-grid sortable-list"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <i class="fa-solid fa-books"></i>
+        <p>No tasks yet. Add your first task!</p>
+      </div>
+    </section>
+
+    <!-- ── VIEW: CALENDAR ── -->
+    <section class="view" id="view-calendar">
+      <div class="view-header">
+        <h1 class="view-title">Calendar</h1>
+      </div>
+      <div class="glass-panel calendar-wrap">
+        <div class="cal-nav">
+          <button id="calPrev"><i class="fa-solid fa-chevron-left"></i></button>
+          <h2 id="calMonthLabel"></h2>
+          <button id="calNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="glass-panel" id="calDayTasks" style="margin-top:1.5rem;">
+        <h2 class="panel-title" id="calDayLabel">Select a day</h2>
+        <div id="calDayList" class="task-mini-list"></div>
+      </div>
+    </section>
+
+    <!-- ── VIEW: WEEKLY PLANNER ── -->
+    <section class="view" id="view-planner">
+      <div class="view-header">
+        <h1 class="view-title">Weekly Planner</h1>
+        <div class="week-nav">
+          <button id="weekPrev"><i class="fa-solid fa-chevron-left"></i></button>
+          <span id="weekLabel"></span>
+          <button id="weekNext"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </div>
+      <div class="week-grid" id="weekGrid"></div>
+    </section>
+
+    <!-- ── VIEW: POMODORO ── -->
+    <section class="view" id="view-pomodoro">
+      <div class="view-header">
+        <h1 class="view-title">Pomodoro Timer</h1>
+        <p class="view-subtitle">Focus. Rest. Repeat.</p>
+      </div>
+      <div class="pomodoro-center">
+        <div class="pomo-ring-wrap">
+          <svg class="pomo-svg" viewBox="0 0 220 220">
+            <circle class="pomo-track" cx="110" cy="110" r="95" />
+            <circle class="pomo-progress" id="pomoProgress" cx="110" cy="110" r="95"
+              stroke-dasharray="597" stroke-dashoffset="0" />
+          </svg>
+          <div class="pomo-inner">
+            <div class="pomo-mode-label" id="pomoMode">FOCUS</div>
+            <div class="pomo-time" id="pomoDisplay">25:00</div>
+            <div class="pomo-session" id="pomoSession">Session 1</div>
+          </div>
+        </div>
+        <div class="pomo-controls">
+          <button class="pomo-btn" id="pomoStart"><i class="fa-solid fa-play"></i></button>
+          <button class="pomo-btn pomo-btn-secondary" id="pomoReset"><i class="fa-solid fa-rotate-left"></i></button>
+          <button class="pomo-btn pomo-btn-secondary" id="pomoSkip"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+        <div class="pomo-config">
+          <label>Focus <input type="number" id="pomoFocusMin" value="25" min="1" max="90" />m</label>
+          <label>Break <input type="number" id="pomoBreakMin" value="5" min="1" max="30" />m</label>
+        </div>
+        <div class="pomo-task-link">
+          <label for="pomoTask">Working on:</label>
+          <select id="pomoTask"><option value="">— select a task —</option></select>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════════════════ MODAL: ADD/EDIT TASK ═══════════════════════════ -->
+  <div class="modal-overlay" id="taskModal">
+    <div class="modal glass-panel">
+      <div class="modal-header">
+        <h2 id="modalTitle">New Task</h2>
+        <button class="modal-close" id="closeModal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Subject <span class="req">*</span></label>
+            <input type="text" id="taskSubject" placeholder="e.g. Mathematics" />
+          </div>
+          <div class="form-group">
+            <label>Topic <span class="req">*</span></label>
+            <input type="text" id="taskTopic" placeholder="e.g. Differential Equations" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Deadline</label>
+            <input type="datetime-local" id="taskDeadline" />
+          </div>
+          <div class="form-group">
+            <label>Priority</label>
+            <div class="priority-btns" id="priorityBtns">
+              <button class="prio-btn" data-prio="low">💧 Low</button>
+              <button class="prio-btn active" data-prio="medium">⚡ Medium</button>
+              <button class="prio-btn" data-prio="high">🔥 High</button>
+            </div>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Notes</label>
+          <textarea id="taskNotes" placeholder="Any additional notes…" rows="3"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Estimated Study Time (minutes)</label>
+          <input type="number" id="taskEstTime" placeholder="e.g. 90" min="5" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" id="cancelModal">Cancel</button>
+        <button class="btn-primary" id="saveTask">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ NOTIFICATION TOAST ═══════════════════════════ -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
